@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Para o Amor da Minha Vida ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+#startScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ff758c;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+#startBtn {
+    padding: 20px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    background: white;
+    color: #ff4d6d;
+    cursor: pointer;
+}
+
+.container {
+    padding: 30px;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+.typing {
+    font-size: 22px;
+    max-width: 650px;
+    margin: auto;
+    border-right: 2px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.gallery img {
+    width: 250px;
+    border-radius: 15px;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+#counter {
+    font-size: 20px;
+    margin: 20px;
+}
+
+button.loveBtn {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4d6d;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.heart {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+    <button id="startBtn">Clique aqui ❤️</button>
+</div>
+
+<div class="container" id="mainContent" style="display:none;">
+
+    <h1>❤️ Para você, meu amor ❤️</h1>
+
+    <div id="counter"></div>
+
+    <p class="typing" id="text"></p>
+
+    <div class="gallery">
+        <img src="https://via.placeholder.com/250">
+        <img src="https://via.placeholder.com/250">
+        <img src="https://via.placeholder.com/250">
+    </div>
+
+    <h2>Nosso som 🎶</h2>
+
+    <iframe width="300" height="170"
+        src="https://www.youtube.com/embed/2Vv-BfVoq4g"
+        allow="autoplay"
+        frameborder="0">
+    </iframe>
+
+    <br>
+
+    <button class="loveBtn" onclick="explosion()">Clique aqui 💖</button>
+
+</div>
+
+<script>
+// DATA DO INÍCIO
+const startDate = new Date("2023-05-30");
+
+// CONTADOR
+function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const minutes = Math.floor(diff / (1000 * 60)) % 60;
+
+    document.getElementById("counter").innerHTML =
+        Estamos juntos há ${days} dias, ${hours} horas e ${minutes} minutos ❤️;
+}
+
+// TEXTO
+const message = "Tudo começou com uma simples brincadeira no trabalho... e olha só onde chegamos. Desde aquele momento, você se tornou a melhor parte dos meus dias. Eu te amo infinitamente ❤️";
+
+let i = 0;
+function typing() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typing, 40);
+    }
+}
+
+// CORAÇÕES CAINDO
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 5000);
+    }, 300);
+}
+
+// EXPLOSÃO
+function explosion() {
+    for (let i = 0; i < 50; i++) {
+        let heart = document.createElement("div");
+        heart.innerHTML = "💖";
+        heart.style.position = "fixed";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.fontSize = "25px";
+
+        let x = (Math.random() - 0.5) * 700;
+        let y = (Math.random() - 0.5) * 700;
+
+        heart.style.transform = translate(${x}px, ${y}px);
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 1000);
+    }
+}
+
+// INICIAR (CORRIGIDO)
+document.addEventListener("DOMContentLoaded", function() {
+    const btn = document.getElementById("startBtn");
+
+    btn.addEventListener("click", startApp);
+    btn.addEventListener("touchstart", startApp); // celular
+
+    function startApp() {
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        typing();
+        startHearts();
+        setInterval(updateCounter, 1000);
+    }
+});
+</script>
+
+</body>
+</html>
